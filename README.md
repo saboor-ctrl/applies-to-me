@@ -59,14 +59,6 @@ Off until you turn them on:
 
 Needs Chrome 117 or later. There is nothing to build.
 
-### Try it on the sample pages
-
-```sh
-npm run samples        # needs Python 3, serves http://localhost:8080
-```
-
-Open <http://localhost:8080>, pick a page, click the extension icon and choose **Analyze this page**. The keyboard shortcut is `Alt+Shift+A`.
-
 ## How missing information is handled
 
 Your general profile is the main source of information, and it's reused on every page. When it doesn't cover a rule, that rule is **Unknown** and the analysis carries on.
@@ -88,39 +80,6 @@ An answer is used for the page you're on. Then the extension asks **Save this to
 Closing the popup without choosing saves nothing. Questions appear only in the popup and the breakdown, never on the website, which could otherwise read what you type.
 
 ## How the classification works
-
-```
-page text → detect → classify → match → highlight
-```
-
-1. **Extract** (`scripts/pageExtractor.js`) reads the visible text as headings, paragraphs and list items.
-2. **Detect** (`scripts/eligibilityDetector.js`) splits it into single statements. It notes each one's section and any lead-in, such as "You must meet one of the following:".
-3. **Classify** (`scripts/eligibilityClassifier.js`) decides whether a statement is mandatory, recommended, preferred or informational. `scripts/conditionParser.js` turns the wording into a tree of conditions.
-4. **Match** (`scripts/profileMatcher.js`) compares the tree with your profile.
-5. **Offer** (`scripts/missingInfo.js`) decides whether one question about a missing detail is worth offering.
-
-For example, "Applicants must be in third year and studying computer science" becomes:
-
-```js
-{ op: 'and', children: [
-  { condition: { kind: 'year', years: [3] } },
-  { condition: { kind: 'field', field: 'computer_science' } },
-] }
-```
-
-and the finished result looks like this:
-
-```js
-{
-  requirement: 'Applicants must be enrolled in an undergraduate program.',
-  category: 'education',
-  condition: 'undergraduate',
-  requirementType: 'mandatory',
-  status: 'applies',
-  explanation: 'Your current education level is undergraduate.',
-  confidence: 0.95,
-}
-```
 
 Rules the engine follows:
 
