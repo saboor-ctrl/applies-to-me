@@ -134,12 +134,6 @@ Rules the engine follows:
 - A preference you don't meet is Informational, because it doesn't rule you out.
 - Identity comes only from your own answers. It is never guessed from a name, place, school or citizenship.
 
-### AI help (optional)
-
-If you set it up, a **Read with AI** button appears when a page has unclear rules. Claude turns those sentences into the same conditions the engine uses, and your profile is still compared on your device. AI readings are checked, labelled and never shown with more than 80% confidence. [docs/AI_LAYER.md](docs/AI_LAYER.md) has the details.
-
-**This is an initial assessment, not a decision about eligibility. The original application page is always the authority.**
-
 ## Privacy and security
 
 - Your profile is kept in `chrome.storage.local` on your device. The extension contacts no server unless you turn on AI help and press its button.
@@ -149,56 +143,6 @@ If you set it up, a **Read with AI** button appears when a page has unclear rule
 - AI help sends only unclear sentences with their section heading and list introduction. It never sends your profile, results or the page address. Your API key is saved unencrypted in Chrome's local storage, where websites and content scripts can't read it.
 - Highlights are drawn in a closed layer above the page, and the page itself isn't edited. That keeps the website from reading your results, which could otherwise reveal something like your identity. It also means the original page can always be restored.
 - **Delete my profile** removes everything you entered.
-
-| Permission | Why |
-| --- | --- |
-| `activeTab` | Read the current page, only after you click the extension |
-| `scripting` | Run the analysis on that page |
-| `storage` | Save your profile and settings on this device |
-| Site access (optional) | Asked for only if you turn on automatic analysis for a site, or AI help (`api.anthropic.com` only) |
-
-## Project structure
-
-```
-applies-to-me/
-├── manifest.json
-├── assets/               icons and shared styles
-├── background/           service worker: runs the analysis
-├── components/           the optional question box, shared by the popup and breakdown
-├── content/              page session, change observer, floating toolbar, overlay styles
-├── dashboard/            eligibility breakdown page
-├── history/              saved analyses (opt-in)
-├── popup/                toolbar popup
-├── profile/              guided setup and profile editor
-├── settings/             filtering, optional questions, automatic sites, history, AI consent
-├── scripts/
-│   ├── pageExtractor.js          page → text blocks
-│   ├── eligibilityDetector.js    blocks → candidate statements
-│   ├── eligibilityClassifier.js  statements → structured requirements
-│   ├── conditionParser.js        wording → and / or / not tree
-│   ├── businessConditions.js     wording about businesses, work and funding
-│   ├── vocabulary.js             places, identities, fields of study, industries
-│   ├── profileMatcher.js         requirements + profile → results
-│   ├── missingInfo.js            decides whether to offer a question
-│   ├── aiInterpreter.js          optional AI reading, the only file that contacts a server
-│   ├── analyzer.js               the pipeline that joins these steps
-│   └── highlighter.js            draws results over the page
-├── utils/                constants, helpers, storage, questions
-├── docs/                 AI layer notes, portfolio text, screenshots
-└── tests/                unit tests, browser test, sample pages
-```
-
-## Tests
-
-```sh
-npm test                            # unit tests, Node 22 or later, nothing to install
-
-npm install                         # for the browser test
-npx playwright install chromium
-npm run test:e2e                    # loads the extension in Chrome and runs every sample page
-```
-
-The sample pages cover undergraduate enrollment, an Indigenous scholarship, a Black student leadership program, a high school program, upper-year students, Canadian work authorization, graduation year, alternative pathways, a page that changes after loading, a business grant and a scholarship with a GPA rule. The browser test also runs [axe](https://github.com/dequelabs/axe-core) accessibility checks on every extension page. The AI tests use a stand-in for the API, so they cost nothing.
 
 ## Technology
 
