@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile · Applies To Me</title>
+  <link rel="icon" href="../assets/icon48.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="profile.css">
+  <script type="module" src="profile.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="brand"><img src="../assets/icon48.png" alt="">Applies To Me</div>
+    <nav aria-label="Applies To Me">
+      <a href="../profile/profile.html" aria-current="page">Profile</a>
+      <a href="../history/history.html">History</a>
+      <a href="../settings/settings.html">Settings</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="intro">
+      <h1 id="title" tabindex="-1">Your profile</h1>
+      <p class="muted" id="subtitle">Every field is optional. Anything you leave blank shows up as “Unknown”.</p>
+      <p class="progress muted" id="progress" hidden></p>
+    </div>
+
+    <form id="form" novalidate>
+      <section class="card" data-step="1" aria-labelledby="basics">
+        <h2 id="basics">Basic information</h2>
+        <div class="grid">
+          <label>Age
+            <input type="number" name="age" min="5" max="120" inputmode="numeric">
+          </label>
+          <label>Or date of birth
+            <input type="date" name="birthDate">
+            <small>Used instead of age, so it stays up to date.</small>
+          </label>
+          <label>Country
+            <select name="country"></select>
+          </label>
+          <label>Province or state
+            <select name="regionSelect"></select>
+            <input type="text" name="regionText" maxlength="80" hidden>
+          </label>
+          <label>City
+            <input type="text" name="city" maxlength="80" autocomplete="off">
+          </label>
+        </div>
+      </section>
+
+      <section class="card" data-step="2" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div class="grid">
+          <label>Current education level
+            <select name="educationLevel"></select>
+          </label>
+          <label>Enrollment status
+            <select name="enrollment"></select>
+          </label>
+          <label>University, college or school
+            <input type="text" name="institution" maxlength="120" autocomplete="off">
+          </label>
+          <label>Country of your school
+            <select name="institutionCountry"></select>
+          </label>
+          <label>Degree
+            <input type="text" name="degree" maxlength="120" placeholder="Bachelor of Science" autocomplete="off">
+          </label>
+          <label>Field of study
+            <input type="text" name="fieldOfStudy" maxlength="120" placeholder="Computer Science" autocomplete="off">
+          </label>
+          <label>Current year of study
+            <select name="yearOfStudy"></select>
+          </label>
+          <label>Length of your program
+            <select name="programLength"></select>
+          </label>
+          <label>Expected graduation year
+            <input type="number" name="graduationYear" min="2000" max="2060" inputmode="numeric">
+          </label>
+          <label>Highest education completed
+            <select name="completedLevel"></select>
+          </label>
+          <label>In good academic standing?
+            <select name="goodStanding"></select>
+          </label>
+          <div class="pair">
+            <label>GPA or average
+              <input type="number" name="gpa" min="0" max="100" step="any" inputmode="decimal">
+            </label>
+            <label>Scale
+              <select name="gpaScale"></select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-step="3" aria-labelledby="more">
+        <h2 id="more">Status and experience</h2>
+        <div class="grid">
+          <label>Status in the country where you live
+            <select name="residencyStatus"></select>
+          </label>
+          <label>Country of citizenship
+            <select name="citizenship"></select>
+          </label>
+          <label>Authorized to work where you live?
+            <select name="workAuthorized"></select>
+          </label>
+          <label>Years of work experience
+            <input type="number" name="yearsExperience" min="0" max="70" step="any" inputmode="decimal">
+          </label>
+          <label>Do you have financial need?
+            <select name="financialNeed"></select>
+          </label>
+          <label>Household income per year
+            <input type="number" name="householdIncome" min="0" max="10000000" step="any" inputmode="decimal">
+            <small>In the currency of the country where you live.</small>
+          </label>
+          <label>Do you have a driver’s licence?
+            <select name="driversLicence"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" data-step="3" aria-labelledby="abilities">
+        <h2 id="abilities">Languages and skills</h2>
+        <div class="grid">
+          <div>
+            <label for="language-input">Languages you speak well</label>
+            <div class="add">
+              <input type="text" id="language-input" list="language-options" maxlength="40" autocomplete="off">
+              <datalist id="language-options"></datalist>
+              <button class="button" id="language-add" type="button" aria-label="Add language">Add</button>
+            </div>
+            <ul class="chips" id="languages" aria-label="Your languages"></ul>
+          </div>
+          <div>
+            <label for="skill-input">Skills and certifications</label>
+            <div class="add">
+              <input type="text" id="skill-input" maxlength="60" autocomplete="off" placeholder="Python, First Aid">
+              <button class="button" id="skill-add" type="button" aria-label="Add skill">Add</button>
+            </div>
+            <ul class="chips" id="skills" aria-label="Your skills"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-step="3" aria-labelledby="identity">
+        <h2 id="identity">Identity</h2>
+        <p class="muted">Some opportunities are only for certain communities. Add only what you want compared. We never guess: anything you don’t add is marked “Unknown”.</p>
+        <ul class="identities" id="identities"></ul>
+        <div class="add">
+          <label>Add an identity
+            <input type="text" id="identity-input" list="identity-options" maxlength="60" autocomplete="off" placeholder="Choose or type your own">
+            <datalist id="identity-options"></datalist>
+          </label>
+          <button class="button" id="identity-add" type="button">Add</button>
+        </div>
+      </section>
+
+      <section class="card" id="extras-card" aria-labelledby="extras-title" hidden>
+        <h2 id="extras-title">Saved from pages</h2>
+        <p class="muted">Specific answers you chose to keep. You can change or remove any of them.</p>
+        <ul class="identities extras" id="extras"></ul>
+      </section>
+
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <button class="button" id="back" type="button" hidden>Back</button>
+        <button class="button button-primary" id="save" type="submit">Save profile</button>
+        <span class="saved" id="saved" role="status"></span>
+      </div>
+    </form>
+
+    <section class="card done" id="done" hidden>
+      <h2>Open a scholarship, job or program page to try it</h2>
+      <ol>
+        <li>Click the Applies To Me icon in Chrome’s toolbar. If you don’t see it, click the puzzle piece first.</li>
+        <li>Choose “Analyze this page”.</li>
+      </ol>
+      <button class="button" id="edit-again" type="button">Review my profile</button>
+    </section>
+
+    <section class="card privacy" aria-labelledby="privacy">
+      <h2 id="privacy">How your information is used</h2>
+      <ul>
+        <li>Your profile is saved in Chrome on this device. It is never sent anywhere.</li>
+        <li>An answer you give while on a page is added to your profile only if you say yes to saving it.</li>
+        <li>A page is read only when you click “Analyze”, or on sites where you turn on automatic analysis.</li>
+        <li>Page text is never saved, and websites can’t see your profile or results. A history of analyzed pages is kept only if you turn it on in <a href="../settings/settings.html">Settings</a>.</li>
+      </ul>
+      <button class="button" id="delete" type="button">Delete my profile</button>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog">
+      <h2 id="delete-title">Delete your profile?</h2>
+      <p class="muted">This removes everything you’ve entered from this device. It can’t be undone.</p>
+      <div class="actions">
+        <button class="button" value="cancel">Cancel</button>
+        <button class="button button-danger" value="delete">Delete profile</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

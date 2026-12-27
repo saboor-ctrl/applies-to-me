@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Applies To Me</title>
+  <link rel="icon" href="../assets/icon48.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="settings.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="brand"><img src="../assets/icon48.png" alt="">Applies To Me</div>
+    <nav aria-label="Applies To Me">
+      <a href="../profile/profile.html">Profile</a>
+      <a href="../history/history.html">History</a>
+      <a href="../settings/settings.html" aria-current="page">Settings</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Settings</h1>
+
+    <section class="card" aria-labelledby="filtering-title">
+      <label class="row">
+        <span><strong id="filtering-title">Personalized filtering</strong>
+          <span class="muted">Mark requirements on the pages you analyze.</span></span>
+        <input type="checkbox" role="switch" id="filtering">
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="questions-title">
+      <label class="row">
+        <span><strong id="questions-title">Optional questions</strong>
+          <span class="muted">Offer a question when one specific missing detail could affect a page’s result. With this off, it just stays Unknown.</span></span>
+        <input type="checkbox" role="switch" id="questions-switch">
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="sites-title">
+      <h2 id="sites-title">Automatic analysis</h2>
+      <p class="muted" id="sites-text"></p>
+      <ul class="sites" id="sites"></ul>
+    </section>
+
+    <section class="card" id="history" aria-labelledby="history-title">
+      <label class="row">
+        <span><strong id="history-title">Save history</strong>
+          <span class="muted">Keep the title, address, date and result counts of pages you analyze, on this device only. Page text isn’t kept. Incognito pages are never saved.</span></span>
+        <input type="checkbox" role="switch" id="history-switch">
+      </label>
+      <p class="after"><a href="../history/history.html">View history</a></p>
+    </section>
+
+    <section class="card" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI help with unclear rules</h2>
+      <p class="muted">Some rules are worded in ways the built-in engine can’t fully read. Claude, an AI model by Anthropic, can turn them into conditions, which are then compared with your profile on this device.</p>
+      <div id="ai-off">
+        <button class="button" id="ai-setup" type="button">Set up</button>
+      </div>
+      <div id="ai-on" hidden>
+        <p class="on">AI help is on. Use it from the popup or the breakdown page.</p>
+        <button class="button" id="ai-disable" type="button">Turn off and delete key</button>
+      </div>
+    </section>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <dialog id="ai-dialog" aria-labelledby="consent-title">
+    <form id="ai-form" method="dialog" novalidate>
+      <h2 id="consent-title">Before you turn on AI help</h2>
+      <p>When you press “Read with AI” on a page, this is sent to Anthropic’s API:</p>
+      <ul>
+        <li>The unclear sentences from that page, up to 25</li>
+        <li>The section heading and list introduction above each one</li>
+      </ul>
+      <p class="example"><span class="muted">For example</span> “Open to those one co-op term away from finishing.” <span class="muted">under</span> “Eligibility”</p>
+      <p><strong>Never sent:</strong> your profile, your results, the page address or the rest of the page. Nothing is sent unless you press the button.</p>
+      <p class="muted">You use your own Claude API key, and Anthropic bills you for each use. Anthropic may keep what’s sent for 30 days or more under its own terms. The key is saved unencrypted in Chrome on this device.</p>
+      <label class="field">Claude API key
+        <input class="input" type="password" id="ai-key" autocomplete="off" spellcheck="false" aria-describedby="ai-error">
+      </label>
+      <p class="muted small">Create one in the <a href="https://platform.claude.com/" target="_blank" rel="noopener">Claude Console</a>. Set a spending limit there too.</p>
+      <label class="agree"><input type="checkbox" id="ai-agree"> I agree to send unclear sentences to Anthropic when I press the button</label>
+      <p class="error" id="ai-error" role="alert"></p>
+      <div class="actions">
+        <button class="button" id="ai-cancel" type="button">Cancel</button>
+        <button class="button button-primary" id="ai-enable" type="submit">Turn on</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

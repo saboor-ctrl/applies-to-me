@@ -1,0 +1,77 @@
+/*
+ * Styles for the overlay on analyzed pages. Loaded into a closed shadow root,
+ * so they can't affect the website and the website can't affect them.
+ */
+:host { all: initial; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.layer { position: absolute; top: 0; left: 0; }
+
+/* Highlights */
+.mark { position: absolute; border-radius: 3px; pointer-events: none; }
+.mark-applies { background: rgb(34 160 90 / 0.2); box-shadow: 0 2px 0 rgb(24 128 70 / 0.75); }
+.mark-needs_verification { background: rgb(250 196 0 / 0.28); box-shadow: 0 2px 0 rgb(176 124 0 / 0.8); }
+.mark-unknown { background: rgb(110 118 130 / 0.1); box-shadow: 0 2px 0 rgb(92 100 114 / 0.65); }
+.mark-does_not_apply { box-shadow: 0 1px 0 rgb(110 118 130 / 0.7); }
+.mark-does_not_apply.is-faded { box-shadow: none; opacity: 0.68; }
+.mark-all { background: rgb(37 99 235 / 0.12); box-shadow: 0 2px 0 rgb(37 99 235 / 0.6); }
+
+.badge {
+  position: absolute; width: 17px; height: 17px; padding: 0; border: 1.5px solid #fff; border-radius: 50%;
+  font: 700 10px/14px system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; color: #fff; cursor: help;
+}
+.badge-applies { background: #18794a; }
+.badge-needs_verification { background: #8a5a00; }
+.badge-unknown { background: #fff; border-color: #5b626e; color: #3b424c; }
+.badge-does_not_apply { background: #69707d; }
+
+.flash {
+  position: absolute; border: 2px solid #2563eb; border-radius: 6px; pointer-events: none;
+  animation: flash 2.2s ease-out forwards;
+}
+@keyframes flash { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Explanation shown on hover or keyboard focus */
+.tip {
+  position: fixed; z-index: 2; max-width: 320px; padding: 10px 12px; border: 1px solid #e3e6ea; border-radius: 10px;
+  background: #fff; color: #24292f; font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 6px 20px rgb(20 30 50 / 0.14); pointer-events: none;
+}
+.tip strong { display: block; margin-bottom: 2px; }
+.tip-applies strong { color: #18794a; }
+.tip-needs_verification strong { color: #8a5a00; }
+.tip-does_not_apply strong { color: #5b626e; }
+
+/* Toolbar */
+.toolbar {
+  position: fixed; z-index: 1; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px; padding: 5px;
+  max-width: calc(100vw - 32px); border: 1px solid #e3e6ea; border-radius: 12px; background: #fff;
+  box-shadow: 0 4px 16px rgb(20 30 50 / 0.12);
+}
+.toolbar button {
+  height: 30px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: #3b424c;
+  font: 500 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; white-space: nowrap; cursor: pointer;
+}
+.toolbar button:hover:not(:disabled) { background: #f1f3f6; }
+.toolbar button:disabled { color: #a0a6b0; cursor: default; }
+.segments { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: #f1f3f6; }
+.segments button { height: 26px; }
+.toolbar .segments button[aria-pressed='true'] { background: #fff; color: #1d4ed8; box-shadow: 0 1px 2px rgb(20 30 50 / 0.16); }
+.toolbar .fade-toggle[aria-pressed='true']:not(:disabled) { color: #1d4ed8; }
+.toolbar .close { width: 30px; padding: 0; font-size: 18px; }
+button:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+
+/* Read by screen readers only */
+.announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (forced-colors: active) {
+  .mark { border-bottom: 2px solid Highlight; }
+  .mark-needs_verification { border-bottom-style: dashed; }
+  .mark-unknown { border-bottom-style: double; }
+  .mark-does_not_apply { border-bottom-style: dotted; }
+  .mark.is-faded { forced-color-adjust: none; }
+  .toolbar button[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+@media print { .layer, .toolbar, .tip { display: none; } }

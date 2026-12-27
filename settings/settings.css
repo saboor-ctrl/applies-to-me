@@ -1,0 +1,23 @@
+main { max-width: 680px; margin: 0 auto; padding: 36px 24px 80px; }
+h1 { margin-bottom: 20px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 24px; cursor: pointer; }
+.row strong { display: block; font-size: 17px; font-weight: 600; }
+.card > h2 { margin-bottom: 4px; }
+.after { margin-top: 12px; }
+a { color: var(--accent-dark); }
+#ai-off, #ai-on { margin-top: 14px; }
+.on { margin-bottom: 12px; color: var(--green); font-weight: 500; }
+.sites { margin: 0; padding: 0; list-style: none; }
+.sites:not(:empty) { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.sites li { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; overflow-wrap: anywhere; }
+.sites li + li { border-top: 1px solid var(--line); }
+.status { min-height: 21px; color: var(--green); font-weight: 500; }
+
+dialog { max-width: 500px; }
+dialog p, dialog ul { margin: 10px 0; }
+dialog ul { padding-left: 20px; }
+dialog .field { margin-top: 16px; }
+.small { font-size: 13px; }
+.example { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); }
+.agree { display: flex; align-items: start; gap: 9px; margin-top: 14px; font-weight: 500; }
+.agree input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }

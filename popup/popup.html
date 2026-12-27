@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Applies To Me</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../assets/icon48.png" alt="">Applies To Me</div>
+    <button class="button button-quiet" id="edit-profile" type="button">Edit profile</button>
+  </header>
+
+  <main>
+    <section class="status" aria-live="polite">
+      <h1 id="status-title">Checking this page…</h1>
+      <p class="muted" id="status-text"></p>
+    </section>
+
+    <dl class="counts" id="counts" hidden>
+      <div class="count count-applies"><dt>Match</dt><dd id="count-applies">0</dd></div>
+      <div class="count count-verify"><dt>To verify</dt><dd id="count-verify">0</dd></div>
+      <div class="count count-unknown"><dt>Unknown</dt><dd id="count-unknown">0</dd></div>
+      <div class="count count-mismatch"><dt>No match</dt><dd id="count-mismatch">0</dd></div>
+    </dl>
+    <p class="note" id="alternatives" hidden></p>
+    <div class="ai" id="ai-box" hidden>
+      <p id="ai-text" role="status"></p>
+      <button class="button" id="ai" type="button">Read with AI</button>
+    </div>
+
+    <div class="actions">
+      <button class="button button-primary" id="analyze" type="button">Analyze this page</button>
+      <button class="button" id="breakdown" type="button" hidden>View full breakdown</button>
+    </div>
+
+    <section class="question-box" id="question-box" aria-label="Optional question" tabindex="-1" hidden></section>
+    <p class="answer-status" id="answer-status" role="status"></p>
+
+    <div class="switches">
+      <label>
+        <span>Personalized filtering</span>
+        <input type="checkbox" role="switch" id="filtering">
+      </label>
+      <label id="auto-row" hidden>
+        <span>Analyze this site automatically</span>
+        <input type="checkbox" role="switch" id="auto">
+      </label>
+    </div>
+  </main>
+
+  <footer class="muted">
+    <p>Initial assessment only. The original page is always the authority.</p>
+    <nav aria-label="More"><a href="../history/history.html" target="_blank">History</a><a href="../settings/settings.html" target="_blank">Settings</a></nav>
+  </footer>
+</body>
+</html>

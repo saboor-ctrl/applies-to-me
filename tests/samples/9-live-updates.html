@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic Technology Fellowship</title>
+  <link rel="stylesheet" href="sample.css">
+</head>
+<body>
+  <div class="note">Fictional sample page for testing Applies To Me. Its content changes after loading.</div>
+  <header>
+    <h1>Civic Technology Fellowship</h1>
+    <p>Open City Lab · Six months · Updated <span id="clock">just now</span></p>
+  </header>
+  <main>
+    <h2>Eligibility</h2>
+    <ul id="rules">
+      <li>Applicants must be enrolled in an undergraduate program.</li>
+    </ul>
+    <p><button id="more" type="button">Show more requirements</button></p>
+    <div id="extra" style="display: none">
+      <p>Applicants must be high school students or live in Ontario.</p>
+    </div>
+    <h2>Working style</h2>
+    <ul>
+      <li>Must be comfortable steering a small committee to consensus</li>
+    </ul>
+    <p><button id="next" type="button">Next opportunity</button></p>
+  </main>
+  <script>
+    // Content that arrives late, as on many job boards.
+    document.getElementById('more').addEventListener('click', () => {
+      document.getElementById('extra').style.display = 'block';
+    });
+    // In-page navigation: a new address and new content without a page load.
+    document.getElementById('next').addEventListener('click', () => {
+      history.pushState({}, '', '?posting=2');
+      document.title = 'Heritage Fellowship';
+      document.querySelector('h1').textContent = 'Heritage Fellowship';
+      document.getElementById('rules').innerHTML = '<li>Applicants must be graduate students.</li>';
+      document.getElementById('extra').style.display = 'none';
+    });
+    setTimeout(() => {
+      const item = document.createElement('li');
+      item.textContent = 'Applicants must live in British Columbia.';
+      document.getElementById('rules').append(item);
+    }, 2500);
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+body { width: 372px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); }
+main { display: grid; gap: 14px; padding: 16px; }
+h1 { font-size: 17px; }
+.status p:not(:empty) { margin-top: 3px; }
+
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; }
+.count { display: flex; flex-direction: column-reverse; padding: 9px 10px; border-radius: var(--radius); }
+.count dt { font-size: 12px; }
+.count dd { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.count-applies { background: var(--green-soft); color: var(--green); }
+.count-verify { background: var(--yellow-soft); color: var(--yellow); }
+.count-unknown { border: 1px solid var(--line-strong); }
+.count-mismatch { background: var(--gray-soft); color: var(--muted); }
+.note { padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); font-size: 13px; }
+
+.actions { display: grid; gap: 8px; }
+.switches { border-top: 1px solid var(--line); padding-top: 6px; }
+.switches label { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; cursor: pointer; }
+footer { padding: 10px 16px 14px; border-top: 1px solid var(--line); font-size: 12px; }
+footer nav { display: flex; gap: 14px; margin-top: 6px; }
+footer a { color: var(--accent-dark); font-size: 13px; }
+.ai { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History · Applies To Me</title>
+  <link rel="icon" href="../assets/icon48.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="history.css">
+  <script type="module" src="history.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="brand"><img src="../assets/icon48.png" alt="">Applies To Me</div>
+    <nav aria-label="Applies To Me">
+      <a href="../profile/profile.html">Profile</a>
+      <a href="../history/history.html" aria-current="page">History</a>
+      <a href="../settings/settings.html">Settings</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>History</h1>
+    <p class="muted" id="subtitle">Pages you’ve analyzed, kept only on this device.</p>
+    <div class="tools" id="tools" hidden>
+      <label class="field">Search
+        <input class="input" type="search" id="search" autocomplete="off">
+      </label>
+      <button class="button" id="clear" type="button">Clear history</button>
+    </div>
+    <p class="count muted" id="count" role="status"></p>
+    <ul class="entries" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <h2 id="empty-title"></h2>
+      <p class="muted" id="empty-text"></p>
+      <a class="button" id="empty-link" href="../settings/settings.html#history">Open Settings</a>
+    </div>
+  </main>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title">
+    <form method="dialog">
+      <h2 id="clear-title">Clear your history?</h2>
+      <p class="muted">This removes every saved page from this device. It can’t be undone.</p>
+      <div class="actions">
+        <button class="button" value="cancel">Cancel</button>
+        <button class="button button-danger" value="clear">Clear history</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
